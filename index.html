@@ -2170,6 +2170,8 @@ img.rd-portrait{display:block;width:100%;height:auto;aspect-ratio:400/170;object
 .sc-home-ftr .sc-logo{height:76px!important}
 .kn-focus{outline:3px solid #D4C048;outline-offset:2px}
 .cr-card h2.cr-name{font-size:1.15rem;margin:0}
+.pw-official{margin:var(--s-3) 0 0}.pw-official .btn{white-space:normal;text-align:left}
+.pw-official{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}.pw-official .label-sm{color:var(--accent,#6F5C0E);margin:0}
 
 </style>
 </head><body><div id="app"></div>
@@ -6288,7 +6290,7 @@ const CAT_OF = {sponsorship:"family", "children-cit":"citizenship",
   removal:"removal", deferral:"removal", jr:"removal", detention:"removal",
   "keep-pr":"other", travel:"other", "everyday-id":"other"};
 /* removed from Explore Pathways at the team's request (Dec 2026) */
-const HIDDEN = new Set(["nationality"]);
+const HIDDEN = new Set(["nationality","children-cit"]);
 const catOf = p => HIDDEN.has(p.id) ? "hidden" : (CAT_OF[p.id] || "other");
 SKP.pathCat = id => byId(CATS, CAT_OF[id] || "other");
 
@@ -6337,7 +6339,6 @@ const hc = byId(D.pathways, "hc"); if (hc && hc.glance) hc.glance.time = "Often 
 /* ---------- the page ---------- */
 S.orient = S.orient || [];
 const card = (p, start) => `<li class="pw-card${start ? " start" : ""}" id="pw-${p.id}">
-    ${start ? `<p class="pw-start">A place you may want to start</p>` : ""}
     <p class="pw-cat">${esc(byId(CATS, catOf(p)).l)}</p>
     <h3 class="h3"><a href="#pathway~${p.id}" data-go="pathway~${p.id}">${esc(L(p.name))}</a></h3>
     <p>${esc(L(p.short))}</p>
@@ -7534,6 +7535,172 @@ P.network = (param) => {
     ${KN_MAP()}
     ${KN_ADD()}
   </div>`};
+};
+
+/* ---------- Pathway pages, Dec 2026 (UNHCR feedback): less text, official links ---------- */
+const PW_OFFICIAL = {
+ "sponsorship": [
+  [
+   "Family sponsorship",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship.html"
+  ]
+ ],
+ "refugee": [
+  [
+   "Claiming refugee protection in Canada",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/protection.html"
+  ]
+ ],
+ "rad": [
+  [
+   "Refugee appeals",
+   "Immigration and Refugee Board of Canada",
+   "https://www.irb-cisr.gc.ca/en/refugee-appeals/pages/index.aspx"
+  ]
+ ],
+ "protected-pr": [
+  [
+   "Permanent residence for protected persons",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/protected-persons.html"
+  ]
+ ],
+ "prra": [
+  [
+   "Pre-removal risk assessment",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/protection/refusal-options/pre-removal-risk-assessment.html"
+  ]
+ ],
+ "hc": [
+  [
+   "Humanitarian and compassionate grounds",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/protection/refusal-options/humanitarian-compassionate-grounds.html"
+  ]
+ ],
+ "trp": [
+  [
+   "Temporary resident permits",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/inadmissibility/temporary-resident-permits.html"
+  ]
+ ],
+ "extend": [
+  [
+   "Extend your stay as a visitor",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/extend-stay/eligibility.html"
+  ],
+  [
+   "Restore your status and get a work permit",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/restore.html"
+  ]
+ ],
+ "economic": [
+  [
+   "Express Entry: who can apply",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html"
+  ]
+ ],
+ "keep-pr": [
+  [
+   "Understand permanent resident status",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/status.html"
+  ]
+ ],
+ "travel": [
+  [
+   "Travel documents for non-Canadians",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/travel-documents-non-canadians.html"
+  ]
+ ],
+ "workpermit": [
+  [
+   "Refugee claimants: while you wait (including work permits)",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/asylum/in-canada/while-you-wait.html"
+  ],
+  [
+   "Applying for a work permit inside Canada (Guide 5553)",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5553-applying-change-conditions-extend-your-stay-canada-worker.html"
+  ]
+ ],
+ "everyday-id": [
+  [
+   "Social Insurance Number for temporary residents",
+   "Government of Canada",
+   "https://www.canada.ca/en/employment-social-development/services/sin/temporary-residents.html"
+  ],
+  [
+   "Interim Federal Health Program coverage (Guide 5568)",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5568-application-interim-federal-health-program-coverage.html"
+  ]
+ ],
+ "citizenship": [
+  [
+   "Canadian citizenship: who can apply",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/who.html"
+  ]
+ ],
+ "cit-hardship": [
+  [
+   "Ministerial discretion to grant citizenship in special cases",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/ministerial-discretion-grant-special-cases.html"
+  ]
+ ],
+ "cit-stateless": [
+  [
+   "Grant of citizenship for stateless persons born to a Canadian parent",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/applications-grant-citizenship-stateless-persons-born-canadian-parent-subsection-5-5.html"
+  ]
+ ],
+ "cit-proof": [
+  [
+   "Change to citizenship rules in 2025",
+   "Government of Canada",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/act-changes/rules-2025.html"
+  ]
+ ]
+};
+const PW_NO_BEGIN = ["sponsorship"];
+const prevPathway = P.pathway;
+P.pathway = (id) => {
+  const r = prevPathway(id), p = byId(D.pathways, id) || D.pathways[0];
+  let h = r.html;
+  h = h.replace(/<section class="stack" aria-labelledby="fit-h">[\s\S]*?<\/section>/, "");
+  h = h.replace(/<details class="src">[\s\S]*?<\/details>/, "");
+  h = h.replace(/Legal detail \(for professionals\)/g, "Legal detail");
+  const off = PW_OFFICIAL[p.id];
+  if (off) h = h.replace(/(<section class="glance"[\s\S]*?<\/section>)/, `$1<div class="pw-official"><p class="label-sm">${T("Official information", "Information officielle")}</p>${off.map(o => `<a class="btn btn-ghost btn-sm" href="${o[2]}" target="_blank" rel="noopener noreferrer">${esc(o[0])} (${esc(o[1])})<span aria-hidden="true"> ↗</span><span class="sr-only"> (${T("opens in a new tab", "s'ouvre dans un nouvel onglet")})</span></a>`).join("")}</div>`);
+  r.html = h;
+  const base = r.after;
+  r.after = function(){
+    base && base.apply(this, arguments);
+    const main = document.querySelector("main") || document;
+    const wb = main.querySelector("section.companion-lite"), how = main.querySelector('section[aria-labelledby="how-h"]');
+    if (wb){
+      if (PW_NO_BEGIN.includes(p.id)) wb.remove();
+      else {
+        wb.querySelectorAll("h3.h4").forEach(x => { if (/good to know/i.test(x.textContent)){ const n = x.nextElementSibling; n && n.classList.contains("aware") && n.remove(); x.remove(); } });
+        if (how) how.after(wb);
+      }
+    }
+    main.querySelectorAll(".pw-back a").forEach(a => { if (/^\s*Next/i.test(a.textContent)) a.remove(); });
+    if (off) main.querySelectorAll(".col-side a[href]").forEach(a => { if (/canada\.ca\/en\/immigration-refugees-citizenship\.html/.test(a.getAttribute("href"))){ const box = a.closest(".aside, .ctx, section, div.stack"); box && box.closest(".col-side") && box.remove(); } });
+  };
+  return r;
 };
 })();
 
